@@ -27,6 +27,11 @@ jobs:
       - name: Extract project
         run: unzip -q TeleDrive.zip
 
+        
+      - name: Configure AndroidX
+        run: echo "android.useAndroidX=true" >> TeleDrive/gradle.properties
+        
+
       - name: Build APK
         working-directory: TeleDrive
         run: gradle assembleDebug
